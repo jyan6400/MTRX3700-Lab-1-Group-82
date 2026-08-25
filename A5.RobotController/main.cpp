@@ -1,7 +1,7 @@
 // main.cpp
 //
-// Integrates and tests the robot controller with the motor, sensor, battery
-// and buzzer subsystems over several simulation cycles.
+// Creates the robot subsystems, registers them with the controller and runs
+// the integrated system for several cycles.
 
 #include <iostream>
 
@@ -12,17 +12,17 @@
 #include "Buzzer.hpp"
 
 //--Consts---------------------------------------------------------------------
-const int NumCycles = 6;
+const int NumCycles = 4;
 
 //---main----------------------------------------------------------------------
 int main()
 {
   CMotor Motor( "Drive Motor", 4.0, 1.0 );
   CSensor Sensor( "Direction Sensor" );
-  CBattery Battery( "Battery", 24.0, Idle );
+  CBattery Battery( "Battery", 100.0, Idle );
   CBuzzer Buzzer( "Warning Buzzer" );
 
-  CController Controller( &Motor, &Sensor, &Battery, &Buzzer );
+  CController Controller;
 
   Controller.AddSubsystem( &Motor );
   Controller.AddSubsystem( &Sensor );
@@ -31,16 +31,6 @@ int main()
 
   for( int i = 0; i < NumCycles; ++i )
   {
-    if( i == 2 )
-    {
-      Sensor.SetDirection( East );
-    }
-
-    if( i == 4 )
-    {
-      Sensor.SetDirection( South );
-    }
-
     std::cout << "Cycle " << i + 1 << std::endl;
 
     Controller.RunCycle();

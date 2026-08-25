@@ -1,52 +1,46 @@
-// Sensor.hpp -- declares the CSensor class, a subsystem that models
-// sensor detecting and update new direction with command from controller
-// and reports its own status.
+// Sensor.hpp
+//
+// Declares the CSensor subsystem, which stores and reports the robot's
+// current compass heading.
+
 #ifndef SENSOR_HPP
 #define SENSOR_HPP
 
 #include "CSubsystem.hpp"
+
 #include <string>
 
-// Define eight base directions
+// Robot compass directions.
 const int North = 0;
 const int NorthEast = 1;
 const int East = 2;
 const int SouthEast = 3;
 const int South = 4;
-const int SouthWest = 5; 
+const int SouthWest = 5;
 const int West = 6;
 const int NorthWest = 7;
 
-// CSensor models a robot's directional sensor. It stores the robot's
-// current heading, which can be set with command, and reports that
-// heading as one of eight compass directions.
 class CSensor : public CSubsystem
 {
-    public:
-        // Construct a sensor with a name
-        CSensor( const std::string& aName);
+  public:
+    // Constructs a sensor with a name.
+    CSensor( const std::string& aName );
 
-        // Update the sensor's state each simulation step, 
-        // currently no periodic behaviour
-        void Update();
+    // Performs the sensor's periodic update.
+    void Update();
 
-        // Print the robot's current direction
-        void Report();
+    // Reports the current compass heading.
+    void Report();
 
-        // Set the robot's direction and correct the
-        // value if value is not between 0-7
-        void SetDirection( int aDirection );
+    // Sets the sensor heading, wrapping values into the valid range.
+    void SetDirection( int aDirection );
 
-        // Return the sensor's current heading, 
-        // as one of the direction constants (0-7)
-        int GetDirection();
+    // Returns the current heading.
+    int GetDirection();
 
-    private:
-        // Sensor's name
-        std::string mName;
-
-        // Current direction
-        int mDirection;
+  private:
+    std::string mName;
+    int mDirection;
 };
 
 #endif

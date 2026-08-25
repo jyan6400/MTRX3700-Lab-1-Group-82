@@ -1,8 +1,10 @@
 // CSubsystem.cpp
 //
-// Implements the common subsystem base class.
+// Implements the common robot subsystem base class.
 
 #include "CSubsystem.hpp"
+
+//---CSubsystem Implementation--------------------------------------------------
 
 CSubsystem::~CSubsystem()
 {

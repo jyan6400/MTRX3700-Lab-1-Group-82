@@ -1,21 +1,14 @@
 // CController.cpp
 //
-// Implements the robot controller. Each cycle it updates every registered
-// subsystem, coordinates the robot's behaviour, and reports every subsystem.
+// Implements the robot controller. Each cycle every registered subsystem is
+// updated and then reports its current state.
 
 #include "CController.hpp"
 
 //---CController Implementation------------------------------------------------
 
-CController::CController( CMotor* apMotor,
-                          CSensor* apSensor,
-                          CBattery* apBattery,
-                          CBuzzer* apBuzzer )
-  : mSubsystemCount( 0 ),
-    mpMotor( apMotor ),
-    mpSensor( apSensor ),
-    mpBattery( apBattery ),
-    mpBuzzer( apBuzzer )
+CController::CController()
+  : mSubsystemCount( 0 )
 {
   for( int i = 0; i < MaxSubsystems; ++i )
   {
@@ -24,10 +17,10 @@ CController::CController( CMotor* apMotor,
 }
 
 //---AddSubsystem---------------------------------------------------------------
-// Adds a subsystem to the controller if space is available.
+// Adds a valid subsystem to the controller if space is available.
 void CController::AddSubsystem( CSubsystem* apSubsystem )
 {
-  if( mSubsystemCount < MaxSubsystems )
+  if( apSubsystem != 0 && mSubsystemCount < MaxSubsystems )
   {
     mpSubsystems[mSubsystemCount] = apSubsystem;
     ++mSubsystemCount;
@@ -35,7 +28,7 @@ void CController::AddSubsystem( CSubsystem* apSubsystem )
 }
 
 //---RunCycle-------------------------------------------------------------------
-// Updates all subsystems, applies controller decisions, then reports all states.
+// Updates every registered subsystem before reporting each subsystem's state.
 void CController::RunCycle()
 {
   for( int i = 0; i < mSubsystemCount; ++i )
@@ -43,35 +36,8 @@ void CController::RunCycle()
     mpSubsystems[i]->Update();
   }
 
-  ApplyControl();
-
   for( int i = 0; i < mSubsystemCount; ++i )
   {
     mpSubsystems[i]->Report();
   }
-}
-
-//---ApplyControl---------------------------------------------------------------
-// Coordinates subsystem behaviour based on the robot's current state.
-void CController::ApplyControl()
-{
-  int direction = mpSensor->GetDirection();
-
-  if( direction == North )
-  {
-    mpMotor->SetSpeeds( 4.0, 1.0 );
-    mpBattery->SetActionMode( Run );
-  }
-  else if( direction == East || direction == West )
-  {
-    mpMotor->SetSpeeds( 2.0, 1.0 );
-    mpBattery->SetActionMode( Walk );
-  }
-  else
-  {
-    mpMotor->SetSpeeds( 1.0, 1.0 );
-    mpBattery->SetActionMode( Idle );
-  }
-
-  mpBuzzer->SetAlarm( mpBattery->IsLow() );
 }

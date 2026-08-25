@@ -1,6 +1,6 @@
 // CSubsystem.hpp
 //
-// Defines the common interface used by all robot subsystems.
+// Declares the common interface implemented by all robot subsystems.
 
 #ifndef CSUBSYSTEM_HPP
 #define CSUBSYSTEM_HPP
