@@ -31,6 +31,11 @@ int main()
 
   for( int i = 0; i < NumCycles; ++i )
   {
+    if( i == 2 )
+    {
+      Sensor.SetDirection( East );
+    }
+
     std::cout << "Cycle " << i + 1 << std::endl;
 
     Controller.RunCycle();
