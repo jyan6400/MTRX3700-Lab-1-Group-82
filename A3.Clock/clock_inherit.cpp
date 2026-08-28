@@ -77,9 +77,8 @@ int main()
   while ( AlarmClock.ClockRing() == false )
   {
     AlarmClock.Tick();
-    AlarmClock.Report();
   }
-
+  AlarmClock.Report();
   return 0;
 }
 
@@ -117,8 +116,8 @@ void CClock::Report()
 
 CClockInherit::CClockInherit( const std::string& aName, int aStartMinutes )
   : CClock( aName, aStartMinutes ),
-    mClockMinutes(),
-    mClockSet()
+    mClockMinutes( 0 ),
+    mClockSet( false )
 {
 }
 
@@ -127,7 +126,7 @@ void CClockInherit::Report()
   CClock::Report();
   if ( ClockRing() )
   {
-    std::cout << " Clock is ringing! " << std::endl;
+    std::cout << "Clock is ringing!" << std::endl;
   }
 }
 

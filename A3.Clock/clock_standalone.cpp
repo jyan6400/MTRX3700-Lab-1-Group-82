@@ -83,9 +83,8 @@ int main()
   while ( AlarmClock.ClockRing() == false )
   {
     AlarmClock.Tick();
-    AlarmClock.Report();
   }
-
+  AlarmClock.Report();
   return 0;
 }
 
@@ -156,7 +155,7 @@ void CClockStandAlone::Report()
             << ( minutes < 10 ? "0" : "" ) << minutes << std::endl;
   if ( ClockRing() )
   {
-    std::cout << " Clock is ringing! " << std::endl;
+    std::cout << "Clock is ringing!" << std::endl;
   }
 
 }
